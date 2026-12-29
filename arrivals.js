@@ -2,7 +2,7 @@
 // besides the page's own images. Without scripts the page shows the first screen.
 (() => {
   'use strict';
-  // The words of the page's language, from l10n/words.
+  // The words of the page's language, from _l10n/words.
   const words = JSON.parse(document.getElementById('words').textContent);
   const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)').matches;
 
