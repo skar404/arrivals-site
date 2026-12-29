@@ -1,0 +1,49 @@
+{
+ "base": "https://arrivals.day",
+ "app_in_english": true,
+ "pages": {
+  "index": {
+   "address": ""
+  },
+  "support": {
+   "address": "support.html",
+   "english": true
+  },
+  "privacy": {
+   "address": "privacy.html",
+   "english": true
+  }
+ },
+ "script_words": [
+  "days_alt",
+  "calendar_alt",
+  "reminders_alt",
+  "map_alt",
+  "share_alt",
+  "arrival",
+  "flight",
+  "spoken_flight",
+  "notification",
+  "stay_before",
+  "stay_limit",
+  "stay_zone",
+  "stay_only",
+  "stay_day",
+  "stay_days",
+  "pause",
+  "play",
+  "japan",
+  "japan_title",
+  "japan_body",
+  "usa",
+  "usa_title",
+  "usa_body",
+  "nepal",
+  "nepal_title",
+  "nepal_body",
+  "switzerland",
+  "norway",
+  "norway_title",
+  "norway_body"
+ ]
+}

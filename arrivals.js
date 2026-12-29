@@ -2,15 +2,13 @@
 // besides the page's own images. Without scripts the page shows the first screen.
 (() => {
   'use strict';
+  // The words of the page's language, from l10n/words.
+  const words = JSON.parse(document.getElementById('words').textContent);
   const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)').matches;
 
   // ---- Screens ---------------------------------------------------------------
   const screens = {
-    days: 'The Passport tab: 13 days left in Thailand, estimated last day Wednesday, December 30.',
-    calendar: 'The calendar: April and May colored by country, with a visit to Italy of 22 days.',
-    reminders: 'Settings: reminders 2 weeks, 1 week and 1 day before the limit, and where the days come from.',
-    map: 'The map: a globe with routes and a list of 8 countries with the days spent in each.',
-    share: 'Sharing a travel passport picture: 8 countries, 462 days.'
+    days: words.days_alt, calendar: words.calendar_alt, reminders: words.reminders_alt, map: words.map_alt, share: words.share_alt
   };
   const phoneImage = document.querySelector('[data-screen-image]');
   const tabs = [...document.querySelectorAll('[data-screen]')];
@@ -20,7 +18,7 @@
     const warm = new IntersectionObserver((entries) => {
       if (!entries.some((e) => e.isIntersecting)) return;
       warm.disconnect();
-      Object.keys(screens).forEach((name) => { new Image().src = `img/screens/${name}.webp`; });
+      Object.keys(screens).forEach((name) => { new Image().src = `/img/screens/${name}.webp`; });
     }, { rootMargin: '400px' });
     warm.observe(phoneImage);
   }
@@ -29,7 +27,7 @@
     tabs.forEach((t) => t.setAttribute('aria-pressed', String(t === tab)));
     phoneImage.classList.add('is-loading');
     phoneImage.onload = () => phoneImage.classList.remove('is-loading');
-    phoneImage.src = `img/screens/${name}.webp`;
+    phoneImage.src = `/img/screens/${name}.webp`;
     phoneImage.alt = screens[name];
     const caption = document.querySelector('.screen-caption');
     const text = tab.querySelector('.tab-text');
@@ -96,19 +94,21 @@
   const stayDays = stay && stay.querySelector('b');
   const plane = label.querySelector('.route-plane');
   let stops = [], duration = 0, shown = '';
-  fetch('video/tour.json?v=8ca43552').then((r) => r.json()).then((plan) => {
+  fetch('/video/tour.json?v=2965df0b').then((r) => r.json()).then((plan) => {
     stops = plan.stops || [];
     duration = plan.duration || video.duration || 0;
   }).catch(() => {});
-  const plural = (n) => `${n} ${n === 1 ? 'day' : 'days'}`;
   const note = document.querySelector('.stay-note');
   const noteTitle = note && note.querySelector('.note-title');
   const noteBody = note && note.querySelector('.note-body');
   const stayRest = stay && stay.querySelector('.stay-rest');
+  const stayBefore = stay && stay.querySelector('.stay-before');
   // Days run up fast, one by one, easing out; where the app would send a reminder by then, its
-  // notification drops in, in the app's own words (tour.json: a made-up trip on the app's rules).
+  // notification drops in, in the app's own words (a made-up trip on the app's rules).
   // A shared limit (Schengen) goes on from the days already counted there.
-  const where = (x) => (x.limit ? `of ${x.limit} days${x.zone ? ` in ${x.zone}` : ''}` : 'days');
+  const before = (x) => (x.limit ? words.stay_before : words.stay_only);
+  const where = (x, n) => (x.limit ? (x.zone ? words.stay_zone : words.stay_limit).replace('{limit}', x.limit)
+    : n === 1 ? words.stay_day : words.stay_days);
   function showStop() {
     if (!stops.length) return;
     const t = video.currentTime;
@@ -121,23 +121,25 @@
       if (shown !== at.id) {
         shown = at.id;
         label.classList.add('is-here');
-        kicker.textContent = 'Arrival';
+        kicker.textContent = words.arrival;
         route.hidden = true;
         place.hidden = false;
         country.hidden = false;
         stay.hidden = false;
         flap(at.place);
-        country.textContent = at.country;
-        if (stayRest) stayRest.textContent = where(at);
+        const name = words[at.words], title = words[`${at.words}_title`], body = words[`${at.words}_body`];
+        country.textContent = name;
+        if (stayBefore) stayBefore.textContent = before(at);
+        if (stayRest) stayRest.textContent = where(at, days);
         if (note) note.classList.remove('is-on', 'is-past');
-        if (at.note && noteTitle) { noteTitle.textContent = at.note.title; noteBody.textContent = at.note.body; }
-        if (spoken) spoken.textContent = `Arrival: ${at.place}, ${at.country}. Stayed ${from + at.days} ${where(at)}.`
-          + (at.note ? ` Notification: ${at.note.title}. ${at.note.body}` : '');
+        if (title && noteTitle) { noteTitle.textContent = title; noteBody.textContent = body; }
+        if (spoken) spoken.textContent = `${words.arrival}: ${at.place}, ${name}. ${[before(at), from + at.days, where(at, from + at.days)].filter(Boolean).join(' ')}.`
+          + (title ? ` ${words.notification}: ${title}. ${body}` : '');
       }
       if (stayDays && stayDays.textContent !== String(days)) {
         stayDays.textContent = String(days);
-        if (!at.limit && stayRest) stayRest.textContent = days === 1 ? 'day' : 'days';
-        if (note) note.classList.toggle('is-on', !!at.note && days === from + at.days);
+        if (!at.limit && stayRest) stayRest.textContent = where(at, days);
+        if (note) note.classList.toggle('is-on', !!words[`${at.words}_title`] && days === from + at.days);
       }
       return;
     }
@@ -153,7 +155,7 @@
     if (shown !== key) {
       shown = key;
       label.classList.add('is-here');
-      kicker.textContent = 'In flight';
+      kicker.textContent = words.flight;
       place.hidden = true;
       country.hidden = true;
       stay.hidden = true;
@@ -162,7 +164,7 @@
       route.hidden = false;
       route.querySelector('.route-from').textContent = from.place;
       route.querySelector('.route-to').textContent = to.place;
-      if (spoken) spoken.textContent = `In flight from ${from.place} to ${to.place}.`;
+      if (spoken) spoken.textContent = words.spoken_flight.replace('{from}', from.place).replace('{to}', to.place);
     }
   }
 
@@ -195,7 +197,7 @@
   toggle.hidden = false;
   let stopped = false;
   const show = (playing) => {
-    toggle.textContent = playing ? 'Pause' : 'Play';
+    toggle.textContent = playing ? words.pause : words.play;
     toggle.setAttribute('aria-pressed', String(!playing));
   };
   toggle.addEventListener('click', () => {

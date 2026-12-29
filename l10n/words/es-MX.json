@@ -1,0 +1,18 @@
+{
+ "like": "es",
+ "description": "Elige tu pasaporte y ve cuántos días te quedan, aproximadamente. Tus fotos llenan el calendario y tus datos no salen de tu iPhone.",
+ "og_description": "Ve cuántos días más te puedes quedar, aproximadamente. Tus datos no salen de tu iPhone.",
+ "title": "Arrivals: registro de viajes — ¿Cuánto tiempo más te puedes quedar?",
+ "h1": "¿Cuánto más<br /><em>te puedes quedar?</em>",
+ "lede": "Elige tu pasaporte y Arrivals te muestra cuántos días te quedan, aproximadamente, en el país donde estás. Tus fotos llenan el calendario y tus datos no salen de tu iPhone.",
+ "days_text": "Elige uno de los 199 pasaportes y consulta tu último día estimado, también con los 90/180 días que comparten los países Schengen. ¿Tienes una visa o un permiso de residencia? Entonces indica su último día.",
+ "calendar_text": "Arrivals lee la fecha y el lugar de tus fotos y llena tus visitas. También puedes importar vuelos desde un archivo CSV exportado de Flighty.",
+ "sharing_text": "Comparte una imagen de tu pasaporte de viajes o un video con el recorrido de tu año.",
+ "estimate_text": "Las cifras son estimaciones a partir de tus fotos, tu ubicación, tus vuelos y tus respuestas; no son asesoría legal, migratoria ni fiscal. Consulta la fuente oficial antes de viajar.",
+ "reminders_alt": "Configuración: recordatorios 2 semanas, 1 semana y 1 día antes del límite, y de dónde salen los días.",
+ "japan_body": "Si sigues allí, tu último día puede ser el 3 de abril de 2027. Consulta las reglas oficiales.",
+ "usa_body": "Si sigues allí, tu último día puede ser el 25 de junio de 2027. Consulta las reglas oficiales.",
+ "nepal_title": "Nepal: puede que necesites visa",
+ "nepal_body": "Según la regla que tenemos para tu pasaporte, se necesita visa. Si tienes una, agrega su último día en Arrivals.",
+ "norway_body": "Si sigues allí, tu último día puede ser el 7 de octubre de 2027. Consulta las reglas oficiales."
+}

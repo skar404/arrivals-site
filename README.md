@@ -3,3 +3,15 @@
 Website of [Arrivals: Travel Tracker](https://apps.apple.com/app/id6848464232). Plain static files, served by GitHub Pages from `main`.
 
 `studio.css` and `img/gecko.png` are copies of the shared files of [malina.page](https://malina.page/). `malina.page/arrivals/*` redirects here.
+
+## Languages
+
+The site is in 64 languages: English at the root, the others under their code (`/de/`, `/zh-Hans/`). The list of languages and the look of the menu are the same on every site of malina.page.
+
+The pages are built from `l10n/`, do not edit `index.html`, `support.html`, `privacy.html` or the language folders by hand:
+
+- `l10n/*.html` are the pages with `{{keys}}`, `l10n/words/<code>.json` the words, `l10n/site.json` the settings.
+- A regional variant such as `es-MX` names its language in `like` and holds only the words that differ.
+- `python3 l10n/build.py` writes the pages and `sitemap.xml`, `--check` tells whether they are up to date.
+
+The support and privacy texts are in English only; in the other languages just the header and the footer are translated. `app_in_english` in `site.json` adds "app in English" under the App Store badge: turn it off once the store has a translated version. The translations are machine-made and have not been read by native speakers.

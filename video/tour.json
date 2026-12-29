@@ -5,55 +5,42 @@
  "stops": [
   {
    "arrive": 0,
-   "country": "Japan",
    "id": "fuji",
    "leave": 5,
    "place": "Fujiyoshida",
    "days": 83,
    "limit": 90,
-   "note": {
-    "title": "Japan: about 7 days left",
-    "body": "If you’re still there, your last day may be Apr 3, 2027. Check the official rules."
-   }
+   "words": "japan"
   },
   {
    "arrive": 10.6,
-   "country": "United States",
    "id": "hawaii",
    "leave": 15.6,
    "place": "Hilo",
    "days": 89,
    "limit": 90,
-   "note": {
-    "title": "United States: about 1 day left",
-    "body": "If you’re still there, your last day may be Jun 25, 2027. Check the official rules."
-   }
+   "words": "usa"
   },
   {
    "arrive": 21.2,
-   "country": "Nepal",
    "id": "everest",
    "leave": 26.2,
    "place": "Namche Bazaar",
    "days": 14,
-   "note": {
-    "title": "Nepal: you may need a visa",
-    "body": "Our rule for your passport lists a visa. If you have one, add its last day in Arrivals."
-   }
+   "words": "nepal"
   },
   {
    "arrive": 31.8,
-   "country": "Switzerland",
    "id": "alps",
    "leave": 36.8,
    "place": "Zermatt",
    "days": 40,
    "limit": 90,
-   "zone": "Schengen"
+   "zone": "Schengen",
+   "words": "switzerland"
   },
   {
    "arrive": 41.17,
-   "country": "Norway",
    "id": "fjords",
    "leave": 46.17,
    "place": "Geiranger",
@@ -61,10 +48,7 @@
    "counted": 40,
    "limit": 90,
    "zone": "Schengen",
-   "note": {
-    "title": "Schengen area: about 14 days left",
-    "body": "If you’re still there, your last day may be Oct 7, 2027. Check the official rules."
-   }
+   "words": "norway"
   }
  ],
  "note": "A made-up trip on a UK passport, with the app's own rules (visa-rules.json): Japan visa-free 90 days, United States ETA 90 days, Nepal visa on arrival (no number of days), Switzerland and Norway Schengen 90 in any 180, counted together. Notifications use the app's wording (StayAlert) and come at 14, 7 and 1 days left, as in the app."

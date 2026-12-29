@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="{{lang}}" dir="{{dir}}">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="apple-itunes-app" content="app-id=6848464232" />
+  <title>{{title}}</title>
+  <meta name="description" content="{{description}}" />
+  <meta property="og:title" content="{{name}}" />
+  <meta property="og:description" content="{{og_description}}" />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="{{url}}" />
+  <meta property="og:image" content="https://arrivals.day/img/icon.png" />
+  {{links}}
+  <link rel="icon" type="image/png" href="/img/icon.png" />
+  <link rel="apple-touch-icon" href="/img/icon.png" />
+  <meta name="theme-color" content="#f8f7f2" />
+  <script>if (!matchMedia("(prefers-reduced-motion: reduce)").matches) document.documentElement.classList.add("motion");</script>
+  <link rel="stylesheet" href="/studio.css" />
+  <link rel="stylesheet" href="/style.css" />
+</head>
+<body>
+<a class="skip-link" href="#main">{{skip}}</a>
+<div class="shell">
+  <main id="main">
+  <div class="hero-band">
+    <div class="hero-backdrop" aria-hidden="true"><canvas class="hero-blur" width="48" height="48"></canvas></div>
+    <header class="masthead">
+    <div class="studio-identity">
+      <a class="studio-author" href="https://malina.page/" rel="author"><img class="studio-mark" src="/img/gecko.png" width="32" height="32" alt="">malina.page</a>
+      <span class="studio-divider" aria-hidden="true">/</span>
+      <a class="studio-project" href="{{index_url}}">Arrivals</a>
+    </div>
+    <nav class="nav" aria-label="Arrivals">
+      <a href="{{index_url}}" aria-current="page">{{overview}}</a>
+      <a href="{{support_url}}">{{support}}</a>
+      <a href="{{privacy_url}}">{{privacy}}</a>
+    </nav>
+    {{menu}}
+  </header>
+    <section class="intro" aria-labelledby="intro-title">
+      <div class="intro-copy">
+        <p class="kicker studio-product-intro"><img src="/img/icon.png" width="38" height="38" alt="">{{kicker}}</p>
+        <h1 id="intro-title">{{h1}}</h1>
+        <p class="lede">{{lede}}</p>
+        <div class="actions">
+          <a class="studio-store" href="https://apps.apple.com/app/id6848464232" aria-label="{{store_app}}">
+            <img src="/img/Download_on_the_App_Store_Badge_US-UK_RGB_blk_092917.svg" width="120" height="40" alt="{{store}}" />
+          </a>
+          <a class="text-action" href="{{support_url}}"><span class="label">{{how}}</span> <span class="arrow" aria-hidden="true">→</span></a>
+        </div>
+        <p class="platforms"><span>{{platforms}}</span>{{english_app}}</p>
+      </div>
+      <div class="map-card" dir="ltr">
+        <div class="map-card-body">
+          <div class="map-window">
+            <video class="map-video" width="540" height="540" muted loop playsinline preload="none"
+              poster="/video/map-tour-poster.webp?v=8ca43552" aria-label="{{map_label}}">
+              <source src="/video/map-tour.mp4?v=8ca43552" type="video/mp4">
+              <source src="/video/map-tour.webm?v=8ca43552" type="video/webm">
+            </video>
+          </div>
+          <div class="arrival">
+            <p class="arrival-board" dir="{{dir}}" aria-hidden="true">
+              <span class="arrival-kicker">{{arrival}}</span>
+              <span class="arrival-place" dir="ltr">Fujiyoshida</span>
+              <span class="arrival-route" dir="ltr" hidden><span class="route-from"></span><span class="route-line"><span class="route-plane">&#x2708;&#xFE0E;</span></span><span class="route-to"></span></span>
+              <span class="arrival-country">{{japan}}</span>
+              <span class="arrival-stay"><span class="stay-before">{{stay_before}}</span> <b>83</b> <span class="stay-rest">{{stay_limit_90}}</span></span>
+            </p>
+            <button class="map-toggle" type="button" aria-pressed="false" hidden>{{pause}}</button>
+          </div>
+          <div class="stay-note" aria-hidden="true">
+            <img src="/img/icon.png" width="34" height="34" alt="">
+            <p dir="{{dir}}"><span class="note-app">{{note_app}}</span><b class="note-title">{{japan_title}}</b><span class="note-body">{{japan_body}}</span></p>
+          </div>
+        </div>
+        <p class="sr-only arrival-spoken" aria-live="polite">{{arrival}}: Fujiyoshida, {{japan}}. {{stay_before}} 83 {{stay_limit_90}}. {{notification}}: {{japan_title}}. {{japan_body}}</p>
+      </div>
+    </section>
+  </div>
+    <section class="features" aria-labelledby="features-title">
+      <div class="features-copy">
+        <h2 id="features-title">{{what}}</h2>
+        <ul class="screen-tabs">
+          <li><button type="button" data-screen="days" aria-pressed="true"><b>{{days}}<span class="tab-dot">.</span></b> <span class="tab-text">{{days_text}}</span></button></li>
+          <li><button type="button" data-screen="calendar" aria-pressed="false"><b>{{calendar}}<span class="tab-dot">.</span></b> <span class="tab-text">{{calendar_text}}</span></button></li>
+          <li><button type="button" data-screen="reminders" aria-pressed="false"><b>{{reminders}}<span class="tab-dot">.</span></b> <span class="tab-text">{{reminders_text}}</span></button></li>
+          <li><button type="button" data-screen="map" aria-pressed="false"><b>{{map}}<span class="tab-dot">.</span></b> <span class="tab-text">{{map_text}}</span></button></li>
+          <li><button type="button" data-screen="share" aria-pressed="false"><b>{{sharing}}<span class="tab-dot">.</span></b> <span class="tab-text">{{sharing_text}}</span></button></li>
+        </ul>
+      </div>
+      <div class="screen-stage">
+        <div class="phone">
+          <img src="/img/screens/days.webp" width="660" height="1434" loading="lazy" alt="{{days_alt}}" data-screen-image>
+        </div>
+        <p class="screen-caption" aria-hidden="true">{{days_text}}</p>
+        <p class="meta">{{screens_note}}</p>
+      </div>
+    </section>
+    <section class="explanation">
+      <h2>{{private}}</h2>
+      <p>
+        <span>{{private_text}}</span>
+        <a href="{{privacy_url}}"><span>{{read_privacy}}</span> <span class="arrow" aria-hidden="true">→</span></a>
+      </p>
+      <p>
+        {{estimate_text}}
+      </p>
+      <p>{{questions}}</p>
+    </section>
+  </main>
+  <footer>
+    <div class="footer-row">
+      <span dir="ltr">© 2026 Denis Malin · Arrivals</span>
+      <nav aria-label="{{footer}}">
+        <a href="https://malina.page/">{{all_projects}}</a>
+        <a href="{{support_url}}">{{support}}</a>
+        <a href="{{privacy_url}}">{{privacy}}</a>
+        <a href="mailto:denis@malina.page">{{contact}}</a>
+      </nav>
+    </div>
+    <p>{{map_data}}</p>
+  </footer>
+</div>
+{{script_words}}
+<script src="/arrivals.js" defer></script>
+</body>
+</html>

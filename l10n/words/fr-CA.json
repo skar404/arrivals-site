@@ -1,0 +1,10 @@
+{
+ "like": "fr",
+ "support": "Soutien",
+ "title": "Arrivals : journal de voyage — Combien de temps pouvez-vous encore rester?",
+ "name": "Arrivals : journal de voyage",
+ "kicker": "Arrivals · Journal de voyage",
+ "h1": "Combien de jours<br /><em>vous reste-t-il?</em>",
+ "days_text": "Choisissez parmi 199 passeports et voyez votre dernier jour estimé, y compris avec les 90/180 jours communs aux pays Schengen. Vous avez un visa ou un permis de séjour? Indiquez plutôt son dernier jour.",
+ "questions": "Des questions? <a href=\"{support}\">Consultez la page de soutien</a> ou écrivez à <a href=\"mailto:denis@malina.page?subject=Arrivals\">denis@malina.page</a>."
+}

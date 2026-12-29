@@ -40,6 +40,7 @@ b, strong, dt { color: var(--studio-ink); }
   align-items: center;
 }
 .masthead, .footer-row { justify-content: space-between; }
+.masthead .nav { margin-inline-start: auto; }
 .masthead {
   padding-block: 18px;
   border-bottom: 1px solid var(--studio-rule);
@@ -64,8 +65,9 @@ b, strong, dt { color: var(--studio-ink); }
 .kicker { margin-block-end: 1.4rem; letter-spacing: .075em; text-transform: uppercase; }
 .lede { max-width: 43ch; margin-top: 1.3rem; font-size: clamp(1.05rem, 1.3vw, 1.24rem); line-height: 1.55; }
 .actions { flex-wrap: wrap; gap: 12px 20px; margin-block: 24px 14px; }
-.text-action { padding-block: 8px; font-size: .92rem; font-weight: 600; }
-.text-action span { display: inline-block; margin-inline-start: .25em; }
+.text-action { text-decoration: none; padding-block: 8px; font-size: .92rem; font-weight: 600; }
+.text-action .label { text-decoration: underline; text-underline-offset: .22em; }
+.text-action .arrow { display: inline-block; margin-inline-start: .25em; }
 .platforms { font-size: .73rem; line-height: 1.6; }
 /* Hero band: the app's map tour behind the header and the hero, blurred under a paper veil.
    Text on it is ink, not muted, so a paragraph keeps AA contrast over any frame (black space included). */
@@ -96,7 +98,7 @@ html { overflow-x: clip; }
   inset: 0;
   background: linear-gradient(90deg, color-mix(in srgb, var(--studio-paper) 80%, transparent) 0 45%, color-mix(in srgb, var(--studio-paper) 55%, transparent));
 }
-.hero-band .masthead { border-bottom-color: color-mix(in srgb, var(--studio-ink) 18%, transparent); }
+.hero-band .masthead { position: relative; z-index: 3; border-bottom-color: color-mix(in srgb, var(--studio-ink) 18%, transparent); }
 .hero-band .lede, .hero-band .platforms, .hero-band .kicker { color: var(--studio-ink); }
 
 /* A window into the same tour, leaning in 3D. */
@@ -270,13 +272,13 @@ html { overflow-x: clip; }
   background: none;
   color: var(--studio-muted);
   font: inherit;
-  text-align: left;
+  text-align: start;
   cursor: pointer;
 }
-.screen-tabs button { padding: 12px 16px; border-left: 3px solid transparent; border-radius: 0 9px 9px 0; }
+.screen-tabs button { padding: 12px 16px; border-inline-start: 3px solid transparent; border-start-end-radius: 9px; border-end-end-radius: 9px; border-start-start-radius: 0; border-end-start-radius: 0; }
 .screen-tabs b { display: block; margin-bottom: .2em; }
 .screen-tabs button:hover { background: color-mix(in srgb, var(--arrivals-tint) 45%, transparent); }
-.screen-tabs button[aria-pressed="true"] { background: var(--arrivals-tint); border-left-color: var(--studio-ink); color: var(--studio-ink); }
+.screen-tabs button[aria-pressed="true"] { background: var(--arrivals-tint); border-inline-start-color: var(--studio-ink); color: var(--studio-ink); }
 button:focus-visible { outline: 2px solid var(--studio-ink); outline-offset: 2px; }
 .screen-stage {
   display: grid;
@@ -353,3 +355,80 @@ footer p { margin: 8px 0 0; font-size: .8rem; }
   .nav { gap: 2px 18px; }
   .screen-tabs button { padding: 10px 12px; }
 }
+
+/* The language menu looks the same on every site of malina.page. */
+.language-switcher summary { cursor: pointer; list-style: none; }
+.language-switcher summary::-webkit-details-marker { display: none; }
+.language-switcher { position: relative; margin-inline-start: clamp(6px, 1vw, 14px); justify-self: end; min-inline-size: 0; max-inline-size: 100%; font-size: 14px; }
+.language-switcher summary {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  min-block-size: 44px;
+  color: var(--studio-muted);
+}
+.language-switcher summary bdi { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.language-switcher summary::after {
+  content: "";
+  inline-size: 6px;
+  block-size: 6px;
+  margin-block-start: -4px;
+  border: solid currentColor;
+  border-width: 0 1.5px 1.5px 0;
+  transform: rotate(45deg);
+  flex: none;
+}
+.language-switcher[open] summary::after { margin-block-start: 3px; transform: rotate(225deg); }
+.language-switcher summary:hover, .language-switcher[open] summary { color: var(--studio-ink); }
+/* Part of the open button lies over the whole page, so a click outside closes the menu without a script. */
+.language-switcher[open] summary::before { content: ""; position: fixed; inset: 0; z-index: 1; cursor: default; }
+.language-menu {
+  display: grid;
+  position: absolute;
+  z-index: 2;
+  inset-block-start: 100%;
+  inset-inline-end: -12px;
+  grid-template-columns: repeat(4, 1fr);
+  inline-size: min(720px, 100vw - 16px);
+  max-block-size: min(78vh, 640px);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  padding-block: 6px;
+  border: 1px solid var(--studio-rule);
+  border-radius: 8px;
+  background: var(--studio-paper);
+  box-shadow: 0 10px 30px rgb(32 40 32 / .14);
+}
+.language-menu a {
+  display: flex;
+  align-items: center;
+  min-block-size: 44px;
+  padding-inline: 16px 8px;
+  color: var(--studio-ink);
+  line-height: 1.25;
+  text-decoration: none;
+}
+.language-menu a:hover { color: var(--studio-accent); }
+.language-menu [aria-current] { font-weight: 700; }
+.language-menu hr { grid-column: 1 / -1; inline-size: 100%; block-size: 1px; margin-block: 6px; border: 0; background: var(--studio-rule); }
+@media (max-width: 700px) {
+  .language-menu { grid-template-columns: 1fr 1fr; }
+}
+@media (max-width: 760px) {
+  /* The project and the language stay in one row, the links go under them. */
+  .masthead { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 0 12px; }
+  .masthead .nav { grid-area: 2 / 1 / 3 / 3; margin: 0; }
+}
+@media (max-width: 360px) {
+  .masthead .studio-author { gap: 0; font-size: 0; }
+}
+
+/* Other languages: longer words, other scripts, right to left. */
+[dir=rtl] .arrow { display: inline-block; transform: scaleX(-1); }
+:root:not([lang^=en]) h1 { font-size: clamp(2.7rem, 5.3vw, 5.2rem); line-height: 1.04; overflow-wrap: anywhere; }
+:root:not([lang^=en]) :is(h2, h3) { overflow-wrap: anywhere; }
+[dir=rtl] body { --studio-mono: var(--studio-sans); }
+:is(h1, h2, h3):lang(ja) { word-break: auto-phrase; }
+:is(h1, h2, h3):lang(ko) { word-break: keep-all; }
+:root:is(:lang(ja), :lang(zh), :lang(yue), :lang(ko)) h1 { font-size: clamp(2.4rem, 4.4vw, 4.4rem); line-height: 1.15; letter-spacing: normal; }
+:is(h1, h2, h3):is(:lang(ar), :lang(he), :lang(ur), :lang(pa), :lang(hi), :lang(mr), :lang(ne), :lang(bn), :lang(gu), :lang(or), :lang(ta), :lang(te), :lang(kn), :lang(ml), :lang(th)) { letter-spacing: normal; line-height: 1.25; }
