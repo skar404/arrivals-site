@@ -33,6 +33,10 @@
    "address": "privacy.html",
    "english": true,
    "policy": true
+  },
+  "calculator": {
+   "address": "schengen-90-180-calculator/",
+   "only": "en"
   }
  },
  "script_words": [
