@@ -1,5 +1,25 @@
 {
  "base": "https://arrivals.day",
+ "INDEXED_LOCALES": [
+  "en"
+ ],
+ "app": {
+  "name": "Arrivals: Travel Tracker",
+  "category": "TravelApplication",
+  "systems": [
+   "iOS"
+  ],
+  "requires": "iOS 17",
+  "store": "https://apps.apple.com/app/id6848464232",
+  "image": "/img/og.jpg",
+  "features": [
+   "days",
+   "calendar",
+   "reminders",
+   "map",
+   "sharing"
+  ]
+ },
  "app_in_english": true,
  "pages": {
   "index": {
@@ -11,7 +31,8 @@
   },
   "privacy": {
    "address": "privacy.html",
-   "english": true
+   "english": true,
+   "policy": true
   }
  },
  "script_words": [
